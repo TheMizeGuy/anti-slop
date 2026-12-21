@@ -2,6 +2,13 @@
 
 All notable changes to the anti-slop plugin. Versions match `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `anti-slop/.claude-plugin/plugin.json`, the SKILL.md frontmatter, and `anti-slop/scripts/package.json` — all five are bumped together. (It was five, then four when 2.0.0 removed the MCP Server constructor, then five again when 2.2.1 brought the scanner's package.json under the same gate.)
 
+## 2.5.3 - 2026-12-21
+
+- Rewriting prose for style keeps every fact, number and reason, adds none, and does not make
+  the piece longer unless the user asks. The self-check compares the rewrite with the original.
+  Two rewrites made with the previous text had grown by up to a fifth and shifted some facts.
+- The skill states each rule once. No scanner rule, fixture or baseline changed.
+
 ## 2.5.2 - 2026-11-09
 
 The plugin's instructions (the skill, the `slop-detector` agent, the `/slop-check` command
