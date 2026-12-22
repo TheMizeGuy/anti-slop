@@ -1,6 +1,5 @@
 ---
 last-refreshed: 2026-07-03
-next-due: 2026-10
 method: docs/rankings-refresh.md
 ---
 
