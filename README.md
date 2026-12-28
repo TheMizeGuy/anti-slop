@@ -88,18 +88,19 @@ The two scores measure different things. `Scan score: N/50` starts at 50 and los
 
 The `anti-slop` skill needs no command. Claude loads it when it writes UI copy, release notes or public docs, when it builds UI, and when you ask whether something reads as AI-written.
 
-The plugin has no hooks and no MCP server, and adds about 535 tokens to a session (`claude plugin details anti-slop` shows it). A scan costs no tokens. A review does: the agent first reads at least 22,000 words of the 13 [reference files](anti-slop/skills/anti-slop/references).
+The plugin has no hooks and no MCP server. It adds a few hundred tokens to every session; `claude plugin details anti-slop` shows the estimate. A scan calls no model. A review does, and the agent first reads at least 22,000 words of the 13 [reference files](anti-slop/skills/anti-slop/references).
 
 ## Use it in CI
 
-This scans the files a branch changed and fails on findings of high severity:
+Run this in your project's root. It puts a clone beside the project, scans the files the branch changed, and fails on findings of high severity:
 
 ```bash
+git clone --depth 1 https://github.com/TheMizeGuy/anti-slop ../anti-slop
 git diff --name-only -z --diff-filter=d origin/main... |
-  xargs -0 -r node scripts/slop-scanner.mjs scan --fail-on high
+  xargs -0 -r node ../anti-slop/anti-slop/scripts/slop-scanner.mjs scan --fail-on high
 ```
 
-`--diff-filter=d` leaves out deleted files, which would stop the scan. The script's path is relative to the plugin folder; in a clone of this repository that is `anti-slop/scripts/slop-scanner.mjs`. The general form is `slop-scanner.mjs scan [options] <file...>`, with these options:
+`--diff-filter=d` leaves out deleted files, which would stop the scan. Add `--branch` and a release tag to the clone to pin a version. The general form is `slop-scanner.mjs scan [options] <file...>`, with these options:
 
 - `--format text|json`: output format, `text` by default.
 - `--fail-on any|high|medium|low|none`: the lowest severity that makes the exit code nonzero, `any` by default. `medium` keeps the mildest findings in the report without failing the build.
@@ -148,7 +149,7 @@ Put a `.anti-slop/config.json` in your project:
 
 ### Dashboard
 
-`node scripts/slop-scanner.mjs dashboard` serves a local page with the recorded findings: scans, severities, findings by rule and over time. It is the only command that opens a port. It starts only when you run it and stops with Ctrl-C. Each project gets a port of its own, and the page has a tab for every project whose dashboard is running; that list is in `~/.anti-slop/registry.json`, or where `ANTI_SLOP_REGISTRY_DIR` points.
+`slop-scanner.mjs dashboard`, run from your project's root, serves a local page with the findings recorded there: scans, severities, findings by rule and over time. It is the only command that opens a port. It starts only when you run it and stops with Ctrl-C. Each project gets a port of its own, and the page has a tab for every project whose dashboard is running; that list is in `~/.anti-slop/registry.json`, or where `ANTI_SLOP_REGISTRY_DIR` points.
 
 ## Where the rules come from
 
