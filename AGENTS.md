@@ -42,6 +42,6 @@ Run these from `anti-slop/scripts`; there is nothing to install, lint or build.
 1. Bump the version in five places (a test checks that they agree): the `anti-slop/skills/anti-slop/SKILL.md` frontmatter, both `plugin.json` files, `.claude-plugin/marketplace.json` and `anti-slop/scripts/package.json`. Regenerate `package-lock.json` with `npm install --package-lock-only --offline`. Add a CHANGELOG entry.
 2. If a rule, a sample or a test was added or removed, correct the counts in the README (the opening and § How it is tested). No test checks them.
 3. Create an annotated tag `vX.Y.Z`, then push `master` and the tag.
-4. Publish the GitHub release, which a tag alone does not create: `gh release create vX.Y.Z --verify-tag --title vX.Y.Z --notes-file <the CHANGELOG entry> --latest`.
+4. Publish the GitHub release, which a tag alone does not create: `gh release create vX.Y.Z --verify-tag --title vX.Y.Z --notes-file <the CHANGELOG entry> --latest`. Join the wrapped lines of the entry first, because GitHub shows every newline in release notes as a line break.
 
 Refresh the rankings when a new model's default style makes a ranked tell doubtful; `anti-slop/docs/rankings-refresh.md` is the runbook.
