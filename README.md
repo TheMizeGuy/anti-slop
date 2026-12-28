@@ -24,7 +24,7 @@ node anti-slop/anti-slop/scripts/slop-scanner.mjs scan path/to/file.tsx
 
 ## What a scan prints
 
-One of the samples in this repository is a [33-line React component](anti-slop/scripts/test/corpus/code/render-user-card.tsx). Three of the five findings in it, with long lines wrapped:
+One of the samples in this repository is a [33-line React component](anti-slop/scripts/test/corpus/code/render-user-card.tsx). Inside the clone, this command scans it. Shown are three of the five findings, with long lines wrapped:
 
 ```text
 $ node anti-slop/scripts/slop-scanner.mjs scan \
@@ -51,10 +51,10 @@ Each finding names the rule, the line, how sure the scanner is (from `Hard defec
 
 ## How it is tested
 
-- **102 rules**: 53 for web pages, 8 for Apple platforms, 28 for code, 15 for prose. Two of them stand in two of these lists. Beside them it looks for 55 words and 40 phrases and counts em dashes and emoji. All are in [`rules.mjs`](anti-slop/scripts/lib/rules.mjs).
+- **102 rules**: 53 for web pages, 8 for Apple platforms, 28 for code, 15 for prose (two rules count in two groups, so the four numbers add up to 104). Beside them it looks for 55 words and 40 phrases and counts em dashes and emoji. All are in [`rules.mjs`](anti-slop/scripts/lib/rules.mjs).
 - **105 labeled samples**: 58 with 141 planted faults, 44 clean ones that must stay silent, and 3 with a fault that no rule covers. They are in [`test/corpus`](anti-slop/scripts/test/corpus).
 - **140 of the 141 faults found, no false alarm.** This is the [committed result](anti-slop/scripts/test/corpus/baseline.json). The miss is a React effect that sets state a few lines further down, because that rule reads one line at a time.
-- **498 tests**, with nothing to install: `cd anti-slop/scripts && npm test`. They fail as soon as a rule misses a fault it used to find or raises a new false alarm. `npm run measure` prints the result above.
+- **498 tests**, with nothing to install: inside the clone, run `cd anti-slop/scripts && npm test`. They fail as soon as a rule misses a fault it used to find or raises a new false alarm. In the same folder, `npm run measure` prints the result above.
 
 Most of the samples were written for these rules. The numbers show that the rules do what they say, not how much they catch in your code. Another project's samples are the harder test: of the 450 faults that [impeccable](https://github.com/pbakaus/impeccable) labels in its own test pages, anti-slop 2.5.0 found 213 ([changelog](CHANGELOG.md#250---2026-10-26)). The agent has not been measured this way.
 
