@@ -2,6 +2,28 @@
 
 All notable changes to the anti-slop plugin. Versions match `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `anti-slop/.claude-plugin/plugin.json`, the SKILL.md frontmatter, and `anti-slop/scripts/package.json` — all five are bumped together. (It was five, then four when 2.0.0 removed the MCP Server constructor, then five again when 2.2.1 brought the scanner's package.json under the same gate.)
 
+## 2.5.5 - 2026-12-28
+
+Documentation, sources and credits. No scanner rule, sample or baseline changed.
+
+- The README starts with what the plugin is, how to install it, a real report and the test
+  results. It keeps apart what the scanner checks and what the agent reads for. Before, it
+  listed SQL injection, path traversal, N+1 queries, missing timeouts and race conditions as
+  if a rule matched them.
+- `/slop-check diff` is described as what it does: it reviews changes that are not staged yet.
+- Figures that their sources do not give are gone. The README put "2,038 critical
+  vulnerabilities" down to a study that counts 34,232 vulnerabilities and 98 highly critical
+  ones. The reference files, which the agent reads before a review, quoted a University of
+  Michigan and a Deque figure for which no source could be found, gave CodeRabbit's figure for
+  excessive I/O as one for all performance problems, named OX Security for a claim its report
+  contradicts, and credited the study of invented package names to the wrong authors.
+- `THIRD-PARTY-NOTICES.md` ships with the plugin and says which parts come from
+  vibecoded-design-tells, stop-slop, VibeCurb and impeccable. The first was credited for its
+  figures, but not for the 28 rules and five test pages adapted from it. The second, where
+  several phrase lists started, was not credited at all.
+- The README's example of an exempt line shows a line that the scanner does flag without the
+  marker. The old one was never flagged.
+
 ## 2.5.4 - 2026-12-22
 
 - The `slop-detector` agent reviews what the user asks to have reviewed, and finished copy that
