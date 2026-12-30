@@ -2,6 +2,18 @@
 
 All notable changes to the anti-slop plugin. Versions match `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `anti-slop/.claude-plugin/plugin.json`, the SKILL.md frontmatter, and `anti-slop/scripts/package.json` — all five are bumped together. (It was five, then four when 2.0.0 removed the MCP Server constructor, then five again when 2.2.1 brought the scanner's package.json under the same gate.)
 
+## 2.5.6 - 2026-12-30
+
+- `/slop-check diff` reviews all uncommitted work. It listed only unstaged changes, so after
+  `git add` it found nothing, and it never saw a new file.
+- The `slop-detector` agent reads the word, phrase and writing-pattern files only when the target
+  holds user-facing prose or an agent's message, and no longer reads the checklists. A review of
+  code alone reads about 14,500 words less.
+- The skill asks for one read against its rules before output is handed back, in place of an
+  18-item list that repeated them. The points only that list made now stand with the rules they
+  belong to; the checklists by output type stay in `self-check.md`. No scanner rule, sample or
+  baseline changed.
+
 ## 2.5.5 - 2026-12-28
 
 Documentation, sources and credits. No scanner rule, sample or baseline changed.

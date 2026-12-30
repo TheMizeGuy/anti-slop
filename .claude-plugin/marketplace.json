@@ -10,7 +10,7 @@
       "name": "anti-slop",
       "description": "Finds AI slop in code, UI and prose: a dependency-free scanner, a reviewing agent, and a skill that holds Claude to the same rules while it writes. Yields to domain conventions.",
       "source": "./anti-slop",
-      "version": "2.5.5",
+      "version": "2.5.6",
       "category": "development",
       "keywords": [
         "anti-pattern",

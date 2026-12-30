@@ -78,7 +78,7 @@ Rules yield to the subject. Academic writing keeps its hedging, legal writing ke
 /slop-check                              # Claude's last answer
 /slop-check src/components/Header.tsx    # one file
 /slop-check src/components/              # a folder, up to 50 files
-/slop-check diff                         # changes you have not staged yet
+/slop-check diff                         # everything not committed yet, new files included
 /slop-check pr                           # the pull request of this branch
 ```
 
@@ -88,7 +88,7 @@ The two scores measure different things. `Scan score: N/50` starts at 50 and los
 
 The `anti-slop` skill needs no command. Claude loads it when it writes UI copy, release notes or public docs, when it builds UI, and when you ask whether something reads as AI-written.
 
-The plugin has no hooks and no MCP server. It adds a few hundred tokens to every session; `claude plugin details anti-slop` shows the estimate. A scan calls no model. A review does, and the agent first reads at least 22,000 words of the 13 [reference files](anti-slop/skills/anti-slop/references).
+The plugin has no hooks and no MCP server. It adds a few hundred tokens to every session; `claude plugin details anti-slop` shows the estimate. A scan calls no model. A review does, and the agent first reads at least 7,000 words of the 13 [reference files](anti-slop/skills/anti-slop/references), and more for each kind of content under review.
 
 ## Use it in CI
 
